@@ -1,0 +1,14 @@
+// Google Apps Script: paste into Extensions → Apps Script of your Google Sheet.
+// Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
+// Copy the web app URL into SHEET_WEBHOOK_URL (Vercel env vars and .env.local).
+// Export anytime with File → Download → Microsoft Excel (.xlsx).
+
+const HEADERS = ['Submitted at', 'Name', 'Email', 'Company', 'Phone', 'Service', 'Message']
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+  if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS)
+  const d = JSON.parse(e.postData.contents)
+  sheet.appendRow([d.submittedAt, d.name, d.email, d.company, d.phone, d.service, d.message])
+  return ContentService.createTextOutput('ok')
+}

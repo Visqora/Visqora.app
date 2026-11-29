@@ -6,29 +6,26 @@ import { useState } from 'react'
 const emailAddress = 'visqora@gmail.com'
 
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [error, setError] = useState('')
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const name = String(formData.get('name') ?? '')
-    const email = String(formData.get('email') ?? '')
-    const company = String(formData.get('company') ?? '')
-    const phone = String(formData.get('phone') ?? '')
-    const service = String(formData.get('service') ?? '')
-    const message = String(formData.get('message') ?? '')
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      company && `Company: ${company}`,
-      phone && `Phone: ${phone}`,
-      `Service: ${service}`,
-      '',
-      message,
-    ].filter(Boolean).join('\n')
-
-    setSubmitted(true)
-    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(`Project enquiry from ${name}`)}&body=${encodeURIComponent(body)}`
+    if (status === 'sending') return
+    const form = event.currentTarget
+    setStatus('sending')
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    }).catch(() => null)
+    if (res?.ok) {
+      form.reset()
+      setStatus('sent')
+    } else {
+      setError((await res?.json().catch(() => null))?.error ?? 'Something went wrong.')
+      setStatus('error')
+    }
   }
 
   const fieldClass = 'mt-2 w-full rounded-xl border-2 border-[#0b1437]/12 bg-[#fff] px-4 py-3 font-normal outline-none transition placeholder:text-[#9aa5ba] hover:border-[#0b1437]/30 focus:border-[#3b58ec] focus:bg-white focus:shadow-[3px_3px_0_#3b58ec]'
@@ -53,9 +50,9 @@ export function ContactForm() {
         </select>
       </label>
       <label className="mt-5 block text-sm font-semibold">Tell us a little more*<textarea name="message" required rows={5} className={`${fieldClass} resize-none`} placeholder="What are you trying to improve?" /></label>
-      <Button type="submit" className="mt-7 w-full">Draft email</Button>
-      <p className="mt-3 text-sm text-[#5b6478]">This opens your email app with the enquiry filled in. Nothing is stored by this website.</p>
-      {submitted && <p role="status" className="mt-3 text-sm font-semibold text-[#168963]">Your email app should now be open. Send the draft to complete your enquiry.</p>}
+      <Button type="submit" className="mt-7 w-full">{status === 'sending' ? 'Sending…' : 'Send enquiry'}</Button>
+      {status === 'sent' && <p role="status" className="mt-3 text-sm font-semibold text-[#168963]">Thanks! We&apos;ve received your enquiry and will get back to you soon.</p>}
+      {status === 'error' && <p role="alert" className="mt-3 text-sm font-semibold text-[#c0392b]">{error} You can also email us at <a className="underline" href={`mailto:${emailAddress}`}>{emailAddress}</a>.</p>}
     </form>
   )
 }
