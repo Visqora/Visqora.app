@@ -20,6 +20,14 @@
   --color-muted-foreground: var(--muted);
   --color-border: var(--line);
   --color-ring: var(--cyan);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--navy);
+  /* Accent rings for the testimonial globe pins; chart-4 also colours its star ratings. */
+  --color-chart-1: var(--royal);
+  --color-chart-2: var(--cyan);
+  --color-chart-3: #168963;
+  --color-chart-4: #f3b73f;
+  --color-chart-5: var(--navy-deep);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-montserrat);
 }
@@ -102,5 +110,9 @@
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
-/* Logo intro: hidden for reduced motion. */
+/* Logo intro (components/intro.tsx): hidden for reduced motion. */
+@keyframes intro-rise { from { opacity: 0; transform: translateY(70%); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes intro-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes intro-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes intro-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(5%, -4%) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }

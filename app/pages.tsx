@@ -73,7 +73,6 @@ export function AboutPage() {
     <section aria-label="Founders" className="border-t-2 border-[#0b1437]/10 bg-[#f6fbfd]"><div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
       <div>
         <SectionHeading eyebrow="Founders" title="The people *behind Visqora.*" text="Visqora Technologies is founder-led. The two co-founders are the people you talk to from the first call to launch." />
-        <p className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#5b6478]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#13b8e0]" />Hover or tap a portrait to read their note.</p>
       </div>
       <div data-stagger className="grid gap-6 sm:grid-cols-2">{FOUNDERS.map(([name, img, quote, effect, direction]) => {
         const photo = <div className="relative h-full w-full"><Image src={img} alt={name} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover object-top" /><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1437]/80 to-transparent p-6 pt-16"><p className="text-2xl font-extrabold tracking-[-.04em] text-white">{name}</p><p className="mt-1 text-xs font-bold uppercase tracking-[.18em] text-[#13b8e0]">Co-founder</p></div></div>

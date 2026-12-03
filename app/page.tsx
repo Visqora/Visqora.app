@@ -4,6 +4,7 @@ import { Asset, type AssetName } from '@/components/asset'
 import { ProductCard } from '@/components/product-visual'
 import { Hero } from '@/components/hero'
 import { JsonLd } from '@/components/json-ld'
+import { Reviews } from '@/components/reviews'
 import { Button, CTA, SectionHeading, SiteShell } from '@/components/site'
 import { projects } from '@/lib/projects'
 import { services } from '@/lib/services'
@@ -126,6 +127,7 @@ export default function Home() {
     <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8"><SectionHeading eyebrow="Built-in capabilities" title="Every feature your *business software* needs." text="The building blocks we wire into CRMs, ERPs, chatbots, stores and apps — so you get one system, not a pile of tools." /><div data-stagger className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{features.map(([group, items]) => <div key={group} className="card rounded-3xl p-6"><h3 className="font-heading text-xl font-extrabold tracking-[-.04em] text-[#0b1437]">{group}</h3><ul className="mt-5 flex flex-wrap gap-2">{items.map(([label, icon]) => <li key={label} className="inline-flex items-center gap-2 rounded-full border-2 border-[#0b1437]/10 bg-white py-1 pl-1 pr-3 text-sm font-semibold text-[#0b1437] transition hover:-translate-y-0.5 hover:border-[#0b1437]"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#fff]"><Asset name={icon} className="h-7 w-7" /></span>{label}</li>)}</ul></div>)}</div></section>
 
     <TechStack />
+    <Reviews />
     <CTA />
   </main></SiteShell></>
 }

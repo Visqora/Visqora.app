@@ -1,14 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Asset, type AssetName } from '@/components/asset'
 
 export type HeroMode = {
   id: string
-  badgeText?: string // monogram on the swinging tile, defaults to "V"
-  badgeIcon?: AssetName // or an icon instead
+  badgeIcon?: AssetName // icon on the swinging tile instead of the Visqora emblem
   primaryBg: string
   primaryText: string
   primaryHeadline: string // the question, "\n" for line breaks
@@ -49,6 +49,7 @@ export function PendulumStage() {
   const stage = useRef<HTMLDivElement>(null)
   const layerR = useRef<HTMLDivElement>(null)
   const cord = useRef<SVGLineElement>(null)
+  const cordCore = useRef<SVGLineElement>(null)
   const cordShadow = useRef<SVGLineElement>(null)
   const tile = useRef<HTMLDivElement>(null)
   const tileShadow = useRef<HTMLDivElement>(null)
@@ -72,11 +73,12 @@ export function PendulumStage() {
     const px = w / 2, py = -P.pivot * h, L = (P.pivot + P.bob) * h
     const bx = px + Math.sin(a) * L, by = py + Math.cos(a) * L, k = Math.tan(a)
     const top = px - k * py // where the cord crosses the top edge
-    cord.current?.setAttribute('x1', String(top)); cord.current?.setAttribute('x2', String(bx)); cord.current?.setAttribute('y2', String(by))
+    for (const l of [cord.current, cordCore.current]) { l?.setAttribute('x1', String(top)); l?.setAttribute('x2', String(bx)); l?.setAttribute('y2', String(by)) }
     const hang = `rotate(${-a}rad)`, n = a / amp() // n: -1 (far left) … 1 (far right)
     if (tile.current) { tile.current.style.transform = `translate(${bx}px, ${by}px) ${hang}`; tile.current.style.setProperty('--glare', `${50 - n * 55}%`) }
     // Cast shadow: light from the upper left, so it falls down-right, and stretches further as the tile swings away from the light.
-    const sx = 14 + n * 8, sy = 22
+    // Kept small so the shadow cord hugs the real one instead of reading as a second, misaligned thread.
+    const sx = 6 + n * 4, sy = 10
     if (tileShadow.current) tileShadow.current.style.transform = `translate(${bx + sx}px, ${by + sy}px) ${hang}`
     cordShadow.current?.setAttribute('x1', String(top + sx * .4)); cordShadow.current?.setAttribute('x2', String(bx + sx)); cordShadow.current?.setAttribute('y2', String(by + sy))
     layerR.current.style.clipPath = `polygon(${top}px 0, 100% 0, 100% 100%, ${px + k * (h - py)}px 100%)`
@@ -129,14 +131,16 @@ export function PendulumStage() {
     </div>
     <svg aria-hidden width={size.w} height={size.h} className={`pointer-events-none absolute inset-0 overflow-visible ${fade}`}>
       <line ref={cordShadow} y1={0} stroke="#050a22" strokeOpacity={.18} strokeWidth={2} className="mix-blend-multiply" />
-      <line ref={cord} y1={0} stroke="#0b1437" strokeWidth={2} />
+      {/* Two-tone cord: navy edge for light scenes, ice core for navy ones, so it reads on every background. */}
+      <line ref={cord} y1={0} stroke="#0b1437" strokeWidth={3.5} strokeLinecap="round" />
+      <line ref={cordCore} y1={0} stroke="#b9f0fb" strokeWidth={1.25} strokeLinecap="round" />
     </svg>
     <div ref={tile} aria-hidden className={`pointer-events-none absolute left-0 top-0 origin-top-left ${fade}`} style={{ transform: `translate(${size.w / 2}px, ${P.bob * size.h}px)` }}>
       {/* Bevelled glossy tile: gradient body, lit top edge, dark lower lip, a glare band that slides with the swing (--glare). */}
-      <div className="absolute left-0 top-0 grid h-16 w-16 -translate-x-1/2 place-items-center overflow-hidden rounded-[22%] bg-[linear-gradient(150deg,#26357f_0%,#111d57_38%,#0b1437_62%,#050a22_100%)] text-[#13b8e0] shadow-[0_6px_10px_rgba(5,10,34,.45),inset_0_1.5px_0_rgba(255,255,255,.35),inset_0_-5px_0_rgba(0,0,0,.35),inset_0_0_0_1px_rgba(255,255,255,.12)] sm:h-20 sm:w-20">
+      <div className="absolute left-0 top-0 grid h-16 w-16 -translate-x-1/2 place-items-center overflow-hidden rounded-[22%] bg-[linear-gradient(150deg,#ffffff_0%,#f1fbfe_45%,#cdeef8_100%)] shadow-[0_6px_10px_rgba(5,10,34,.35),inset_0_1.5px_0_rgba(255,255,255,.9),inset_0_-5px_0_rgba(11,20,55,.16),inset_0_0_0_1.5px_rgba(11,20,55,.85)] sm:h-20 sm:w-20">
         <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_38%,rgba(255,255,255,.32)_48%,rgba(185,240,251,.12)_54%,transparent_64%)] bg-[length:260%_100%] [background-position:var(--glare,50%)_0]" />
         <span className="pointer-events-none absolute inset-x-[10%] top-[6%] h-[38%] rounded-t-[40%] rounded-b-[60%] bg-gradient-to-b from-white/18 to-transparent" />
-        {shownMode.badgeIcon ? <Asset name={shownMode.badgeIcon} className="relative h-10 w-10 sm:h-12 sm:w-12" /> : <b className="relative font-heading text-3xl font-extrabold [text-shadow:0_0_14px_rgba(19,184,224,.55),0_-1px_0_rgba(0,0,0,.6),0_1px_0_rgba(255,255,255,.18)] sm:text-4xl">{shownMode.badgeText ?? 'V'}</b>}
+        {shownMode.badgeIcon ? <Asset name={shownMode.badgeIcon} className="relative h-10 w-10 sm:h-12 sm:w-12" /> : <Image src="/visqora-emblem-hd.png" alt="" width={874} height={672} priority className="relative -mt-0.5 h-auto w-[80%] drop-shadow-[0_1px_1px_rgba(11,20,55,.25)]" />}
       </div>
       {/* Metal eyelet the cord ties into (outside the tile's overflow clip). */}
       <i className="absolute -top-1.5 left-0 h-3 w-3 -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff_0%,#b9c6dc_35%,#5a6a8c_70%,#2a3557_100%)] shadow-[0_1px_2px_rgba(0,0,0,.5)]"><i className="absolute inset-[3.5px] rounded-full bg-[#050a22]" /></i>

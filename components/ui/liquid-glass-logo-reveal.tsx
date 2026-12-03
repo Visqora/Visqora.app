@@ -1099,7 +1099,7 @@ export type GlassRevealVisqoraProps = Omit<GlassIconRevealProps, "logo">
 export function GlassRevealVisqora({ tuning, ...props }: GlassRevealVisqoraProps) {
   return (
     <GlassIconReveal
-      logo="/visqora-emblem.png"
+      logo="/visqora-emblem-hd.png"
       label="Visqora Technologies"
       look="light"
       originalColors
@@ -1110,7 +1110,7 @@ export function GlassRevealVisqora({ tuning, ...props }: GlassRevealVisqoraProps
       tileSize={300}
       loop={false}
       {...props}
-      // The emblem is a 474px raster: a low start zoom keeps it from being shown past its own resolution,
+      // The emblem is a raster (Lanczos 2x of the 474px original): a low start zoom keeps it from being shown past its resolution,
       // and softer dispersion/smear keeps its detail legible through the glass.
       tuning={{ startZoom: 1.35, dispersion: 0.9, colorBleed: 0.8, edgeSmear: 1.6, ...tuning }}
     />
