@@ -39,6 +39,18 @@ export const projects: Project[] = [
     image: '/projects/provenyx.png',
     outcomes: ['Safe lockfile analysis with explicit consent', 'Interactive dependency paths and evidence', 'Pull-request checks and release verification'],
   },
+  {
+    slug: 'atomquest',
+    title: 'AtomQuest',
+    label: 'AI-native ERP for D2C brands',
+    summary: 'The AI-native ERP for e-commerce and D2C brands: inventory, orders, purchasing, forecasting and an AI operator in one place.',
+    problem: 'Growing D2C brands run on a storefront, a marketplace or two, a 3PL and spreadsheets. Each channel holds its own idea of inventory, reordering is gut feel, overselling creeps in as stock drifts, and legacy ERPs built for manufacturers take months to implement.',
+    solution: 'AtomQuest gives brands one source of truth for stock, orders and purchasing, with an immutable movement ledger so on-hand stock is always explainable. Shopify orders sync in through verified webhooks, and an AI operator forecasts demand per SKU, suggests reorders and answers questions in plain English from the brand’s own data.',
+    tags: ['React', 'Node.js', 'PostgreSQL', 'Machine learning'],
+    accent: 'orange',
+    image: '/projects/atomquest.png',
+    outcomes: ['Multi-warehouse inventory with an immutable stock ledger', 'Orders, purchasing and Shopify sync in one console', 'AI demand forecasts, reorder suggestions and plain-English answers'],
+  },
 ]
 
 export function getProject(slug: string) {
