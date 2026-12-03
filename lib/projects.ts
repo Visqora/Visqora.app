@@ -7,6 +7,7 @@ export type Project = {
   solution: string
   tags: string[]
   liveUrl?: string
+  image: string
   accent: 'orange' | 'cyan'
   outcomes: string[]
 }
@@ -21,6 +22,7 @@ export const projects: Project[] = [
     solution: 'Black Box records each execution step, ranks likely causes from trace evidence and tests them through counterfactual replay. Its repair flow re-executes only affected steps, preserving trusted work and making the diagnosis inspectable.',
     tags: ['Python', 'FastAPI', 'React', 'Machine learning'],
     accent: 'orange',
+    image: '/projects/blackbox.png',
     liveUrl: 'https://blackbox-five-alpha.vercel.app/?ws=nimbu',
     outcomes: ['Step-level execution traces', 'Evidence-backed failure diagnosis', 'Counterfactual replay and verified repair'],
   },
@@ -34,6 +36,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'FastAPI', 'VS Code', 'Solidity'],
     liveUrl: 'https://provenyx.vercel.app/',
     accent: 'cyan',
+    image: '/projects/provenyx.png',
     outcomes: ['Safe lockfile analysis with explicit consent', 'Interactive dependency paths and evidence', 'Pull-request checks and release verification'],
   },
 ]

@@ -6,6 +6,8 @@ import { Asset, type AssetName } from '@/components/asset'
 import { services } from '@/lib/services'
 import { ContactForm } from '@/components/contact-form'
 import { ArrowUpRight } from 'lucide-react'
+import Image from 'next/image'
+import { HoverTransition } from '@/components/hover-transition'
 
 // Shared inner-page hero: extends under the glass navbar, sticker eyebrow, oversized headline with *accent* words, a small brand orb.
 export function PageHero({ eyebrow, title, text, asset, children }: { eyebrow: string; title: string; text: string; asset?: AssetName; children?: React.ReactNode }) {
@@ -47,6 +49,8 @@ export function ServicesPage() {
   </SiteShell>
 }
 
+// ponytail: placeholder messages, swap in the founders' own words.
+const FOUNDERS = [['Aaditya Jaiswar', '/founders/aaditya.png', 'Build the thing that makes someone’s day a little lighter. That’s the whole job.'], ['Omkar Bandikatte', '/founders/omkar.jpg', 'Great products start with listening. Ship, learn, and keep raising the bar.']] as const
 const VALUES: [string, string, AssetName][] = [['Clarity', 'Say what matters, simply.', 'diamond'], ['Ownership', 'Stay accountable for the whole outcome.', 'shield-check'], ['Craft', 'Sweat the details people feel.', 'screwdriver'], ['Speed', 'Learn quickly, ship thoughtfully.', 'lightning']]
 
 export function AboutPage() {
@@ -62,6 +66,14 @@ export function AboutPage() {
           <div data-stagger className="mt-10 grid gap-4 sm:grid-cols-2">{VALUES.map(([t, d, icon], i) => <div key={t} className="card card-dark group rounded-2xl p-5"><div className="flex items-center justify-between"><span className="font-mono text-xs font-bold text-[#13b8e0]">0{i + 1}</span><span className="grid h-12 w-12 place-items-center rounded-xl bg-white transition duration-300 group-hover:-rotate-6"><Asset name={icon} className="h-9 w-9" /></span></div><h3 className="mt-3 text-lg font-extrabold">{t}</h3><p className="mt-1 text-sm leading-6 text-white/60">{d}</p></div>)}</div>
         </div>
       </div>
+    </section>
+    <section aria-labelledby="founders" className="mx-auto max-w-7xl px-5 pb-24 lg:px-8">
+      <SectionHeading eyebrow="Founders" title="The people *behind Visqora.*" text="Visqora Technologies is led by its two co-founders." />
+      <div data-stagger className="mt-12 grid gap-6 sm:grid-cols-2">{FOUNDERS.map(([name, img, quote]) => {
+        const photo = <div className="relative h-full w-full"><Image src={img} alt={name} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover object-top" /><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1437]/80 to-transparent p-6 pt-16"><p className="text-2xl font-extrabold tracking-[-.04em] text-white">{name}</p><p className="mt-1 text-xs font-bold uppercase tracking-[.18em] text-[#13b8e0]">Co-founder</p></div></div>
+        const card = <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0b1437] p-8 text-white sm:p-10"><div aria-hidden className="hero-grain pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" /><span aria-hidden className="relative font-accent text-8xl leading-none text-[#13b8e0]">“</span><p className="relative font-heading text-2xl font-extrabold leading-snug tracking-[-.03em] sm:text-3xl">{quote}</p><div className="relative flex items-center gap-4 border-t border-white/15 pt-6"><span className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#13b8e0]"><Image src={img} alt="" fill sizes="48px" className="object-cover object-top" /></span><span><span className="block font-extrabold">{name}</span><span className="block text-xs font-bold uppercase tracking-[.18em] text-[#13b8e0]">Co-founder</span></span></div></div>
+        return <HoverTransition key={name} label={`${name}, co-founder: ${quote}`} effect="curtain" direction="left" duration={0.9} defaultComponent={photo} hoverComponent={card} className="aspect-[4/5] rounded-[2rem] border-2 border-[#0b1437] shadow-[8px_8px_0_#13b8e0]" />
+      })}</div>
     </section>
     <CTA title={'Work with us'} text="Bring us the problem you’ve been putting off." />
   </SiteShell>
