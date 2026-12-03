@@ -101,3 +101,6 @@
 .sticker-drag:active { cursor: grabbing; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Logo intro: hidden for reduced motion. */
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }

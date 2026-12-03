@@ -50,14 +50,17 @@ export function ServicesPage() {
 }
 
 // ponytail: placeholder messages, swap in the founders' own words.
-const FOUNDERS = [['Aaditya Jaiswar', '/founders/aaditya.png', 'Build the thing that makes someone’s day a little lighter. That’s the whole job.'], ['Omkar Bandikatte', '/founders/omkar.jpg', 'Great products start with listening. Ship, learn, and keep raising the bar.']] as const
+const FOUNDERS = [['Aaditya Jaiswar', '/founders/aaditya.png', 'Build the thing that makes someone’s day a little lighter. That’s the whole job.', 'ripple', 'bottom-left'], ['Omkar Bandikatte', '/founders/omkar.jpg', 'Great products start with listening. Ship, learn, and keep raising the bar.', 'strips', 'right']] as const
 const VALUES: [string, string, AssetName][] = [['Clarity', 'Say what matters, simply.', 'diamond'], ['Ownership', 'Stay accountable for the whole outcome.', 'shield-check'], ['Craft', 'Sweat the details people feel.', 'screwdriver'], ['Speed', 'Learn quickly, ship thoughtfully.', 'lightning']]
 
 export function AboutPage() {
   return <SiteShell>
     <PageHero eyebrow="About Visqora Technologies" title="Vision at the *core.*" text="Visqora Technologies is a Mumbai-based AI and software development company building intelligent solutions, custom applications and business automation for organizations in India and beyond." />
     <section className="mx-auto grid max-w-7xl items-start gap-16 px-5 py-24 lg:grid-cols-2 lg:px-8">
-      <div className="lg:sticky lg:top-28"><SectionHeading eyebrow="Why we exist" title="Good technology should make work *feel lighter.*" text="Businesses deserve a partner who understands the workflow before reaching for a tool. We stay close to the people doing the work, own the outcome end to end and make every decision easy to understand." /></div>
+      <div className="lg:sticky lg:top-28"><SectionHeading eyebrow="Why we exist" title="Good technology should make work *feel lighter.*" text="Businesses deserve a partner who understands the workflow before reaching for a tool. We stay close to the people doing the work, own the outcome end to end and make every decision easy to understand." />
+        <p className="mt-10 text-xs font-bold uppercase tracking-[.2em] text-[#0b1437]/50">What we build</p>
+        <div className="mt-4 flex flex-wrap gap-3">{services.map((s) => <Link key={s.slug} href={`/services/${s.slug}`} className="group inline-flex items-center gap-2 rounded-full border-2 border-[#0b1437]/10 bg-white py-1.5 pl-1.5 pr-4 text-sm font-bold text-[#0b1437] transition hover:-translate-y-0.5 hover:border-[#0b1437] hover:shadow-[3px_3px_0_#13b8e0]"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#eafafe]"><Asset name={s.asset} className="h-6 w-6" /></span>{s.title}<ArrowUpRight className="h-3.5 w-3.5 text-[#3b58ec] opacity-0 transition group-hover:opacity-100" /></Link>)}</div>
+      </div>
       <div className="glow relative overflow-hidden rounded-[2rem] border-2 border-[#0b1437] bg-[#0b1437] p-8 text-white shadow-[8px_8px_0_#13b8e0] sm:p-12">
         <div aria-hidden className="hero-grain pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" />
         <div className="relative">
@@ -67,14 +70,17 @@ export function AboutPage() {
         </div>
       </div>
     </section>
-    <section aria-labelledby="founders" className="mx-auto max-w-7xl px-5 pb-24 lg:px-8">
-      <SectionHeading eyebrow="Founders" title="The people *behind Visqora.*" text="Visqora Technologies is led by its two co-founders." />
-      <div data-stagger className="mt-12 grid gap-6 sm:grid-cols-2">{FOUNDERS.map(([name, img, quote]) => {
+    <section aria-label="Founders" className="border-t-2 border-[#0b1437]/10 bg-[#f6fbfd]"><div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+      <div>
+        <SectionHeading eyebrow="Founders" title="The people *behind Visqora.*" text="Visqora Technologies is founder-led. The two co-founders are the people you talk to from the first call to launch." />
+        <p className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#5b6478]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#13b8e0]" />Hover or tap a portrait to read their note.</p>
+      </div>
+      <div data-stagger className="grid gap-6 sm:grid-cols-2">{FOUNDERS.map(([name, img, quote, effect, direction]) => {
         const photo = <div className="relative h-full w-full"><Image src={img} alt={name} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover object-top" /><div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1437]/80 to-transparent p-6 pt-16"><p className="text-2xl font-extrabold tracking-[-.04em] text-white">{name}</p><p className="mt-1 text-xs font-bold uppercase tracking-[.18em] text-[#13b8e0]">Co-founder</p></div></div>
-        const card = <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0b1437] p-8 text-white sm:p-10"><div aria-hidden className="hero-grain pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" /><span aria-hidden className="relative font-accent text-8xl leading-none text-[#13b8e0]">“</span><p className="relative font-heading text-2xl font-extrabold leading-snug tracking-[-.03em] sm:text-3xl">{quote}</p><div className="relative flex items-center gap-4 border-t border-white/15 pt-6"><span className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#13b8e0]"><Image src={img} alt="" fill sizes="48px" className="object-cover object-top" /></span><span><span className="block font-extrabold">{name}</span><span className="block text-xs font-bold uppercase tracking-[.18em] text-[#13b8e0]">Co-founder</span></span></div></div>
-        return <HoverTransition key={name} label={`${name}, co-founder: ${quote}`} effect="curtain" direction="left" duration={0.9} defaultComponent={photo} hoverComponent={card} className="aspect-[4/5] rounded-[2rem] border-2 border-[#0b1437] shadow-[8px_8px_0_#13b8e0]" />
+        const card = <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0b1437] p-7 text-white"><div aria-hidden className="hero-grain pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" /><span aria-hidden className="relative font-accent text-7xl leading-none text-[#13b8e0]">“</span><p className="relative font-heading text-xl font-extrabold leading-snug tracking-[-.03em] sm:text-2xl">{quote}</p><div className="relative flex items-center gap-4 border-t border-white/15 pt-6"><span className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#13b8e0]"><Image src={img} alt="" fill sizes="48px" className="object-cover object-top" /></span><span><span className="block font-extrabold">{name}</span><span className="block text-xs font-bold uppercase tracking-[.18em] text-[#13b8e0]">Co-founder</span></span></div></div>
+        return <HoverTransition key={name} label={`${name}, co-founder: ${quote}`} effect={effect} direction={direction} duration={0.9} defaultComponent={photo} hoverComponent={card} className="aspect-[4/5] rounded-[2rem] border-2 border-[#0b1437] shadow-[8px_8px_0_#13b8e0]" />
       })}</div>
-    </section>
+    </div></section>
     <CTA title={'Work with us'} text="Bring us the problem you’ve been putting off." />
   </SiteShell>
 }

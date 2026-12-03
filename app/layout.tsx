@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { Archivo, Inter, Instrument_Serif, Montserrat } from 'next/font/google'
 import { Cursor } from '@/components/motion'
+import { Intro } from '@/components/intro'
 import { siteUrl } from '@/lib/metadata'
 import './globals.css'
 
@@ -40,5 +41,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#0b1437', colorScheme: 'light', width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${inter.variable} ${montserrat.variable} ${serif.variable} ${display.variable}`}>{children}<Cursor />{process.env.VERCEL === '1' && <Analytics />}</body></html>
+  return <html lang="en"><body className={`${inter.variable} ${montserrat.variable} ${serif.variable} ${display.variable}`}><Intro />{children}<Cursor />{process.env.VERCEL === '1' && <Analytics />}</body></html>
 }
