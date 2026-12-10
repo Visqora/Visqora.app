@@ -15,3 +15,15 @@ export const getService = (slug: string) => services.find((s) => s.slug === slug
 export type ServiceSlug = (typeof services)[number]['slug']
 export const serviceSlugs = services.map((s) => s.slug)
 export const serviceDetails = Object.fromEntries(services.map((s) => [s.slug, s])) as Record<string, (typeof services)[number]>
+
+// Industries we build for: shown on /services#industries, the page outbound emails link to.
+export const industries: [string, AssetName, string][] = [
+  ['Hotels & resorts', 'set2/calendar', 'Direct-booking websites and WhatsApp concierge that cut OTA commission.'],
+  ['Restaurants & cafés', 'set2/storefront', 'Online ordering, table reservations, QR menus and loyalty apps.'],
+  ['Clinics & wellness', 'set2/support-agent', 'Appointment booking, reminders and patient portals.'],
+  ['Real estate', 'set2/map-pin', 'Listing sites with search, enquiry capture and a simple CRM.'],
+  ['Education', 'tablet-check', 'Student and parent portals, fee collection and admissions automation.'],
+  ['Retail & D2C', 'set2/cart', 'Online stores, inventory and order management, sales dashboards.'],
+  ['Logistics & manufacturing', 'set2/delivery-truck', 'Internal tools, tracking dashboards and workflow automation.'],
+  ['Startups & SaaS', 'rocket', 'MVPs, web and mobile apps, APIs and AI features.'],
+]

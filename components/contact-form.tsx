@@ -17,7 +17,8 @@ export function ContactForm() {
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      // source = ?ref= from outbound email links, so the sheet shows which enquiries came from outreach.
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), source: new URLSearchParams(location.search).get('ref') ?? '' }),
     }).catch(() => null)
     if (res?.ok) {
       form.reset()

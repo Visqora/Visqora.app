@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { SiteShell, SectionHeading, CTA, Button, accent } from '@/components/site'
 import { Asset, type AssetName } from '@/components/asset'
-import { services } from '@/lib/services'
+import { services, industries } from '@/lib/services'
 import { ContactForm } from '@/components/contact-form'
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
@@ -45,6 +45,10 @@ export function ServicesPage() {
         </div>
       </Link>
     })}</section>
+    <section id="industries" className="mx-auto max-w-7xl scroll-mt-28 px-5 pb-24 lg:px-8">
+      <SectionHeading eyebrow="Industries" title="Built for *every kind of business.*" text="Websites, apps and automation for the businesses we work with most." />
+      <div data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{industries.map(([name, icon, text]) => <div key={name} className="card rounded-3xl p-6"><span className="grid h-14 w-14 place-items-center rounded-xl border-2 border-[#0b1437] bg-[#edf9fc]"><Asset name={icon} className="h-10 w-10" /></span><h3 className="mt-5 text-xl font-extrabold tracking-[-.03em] text-[#0b1437]">{name}</h3><p className="mt-2 text-sm leading-6 text-[#5b6478]">{text}</p></div>)}</div>
+    </section>
     <CTA />
   </SiteShell>
 }
@@ -101,7 +105,7 @@ export function ContactPage() {
         </div>
         <div className="glow relative mt-10 overflow-hidden rounded-3xl border-2 border-[#0b1437] bg-[#0b1437] p-7 text-white shadow-[6px_6px_0_#13b8e0]">
           <div aria-hidden className="hero-grain pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" />
-          <div className="relative"><span className="mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-white shadow-[4px_4px_0_#13b8e0]"><Asset name="headset" className="h-12 w-12" /></span><p className="text-lg font-extrabold">Book a 30-minute consultation</p><p className="mt-2 text-sm leading-6 text-white/60">A no-pressure conversation about where technology can help.</p><Button href="mailto:visqora@gmail.com?subject=30-minute%20consultation" external variant="light" className="mt-6">Request a time</Button></div>
+          <div className="relative"><span className="mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-white shadow-[4px_4px_0_#13b8e0]"><Asset name="headset" className="h-12 w-12" /></span><p className="text-lg font-extrabold">Book a 30-minute consultation</p><p className="mt-2 text-sm leading-6 text-white/60">A no-pressure conversation about where technology can help.</p><Button href={process.env.NEXT_PUBLIC_BOOKING_URL || "mailto:visqora@gmail.com?subject=30-minute%20consultation"} external variant="light" className="mt-6">Request a time</Button></div>
         </div>
       </div>
     </section>
