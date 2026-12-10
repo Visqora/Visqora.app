@@ -53,7 +53,7 @@ export default async function WorkDetail({ params }: { params: Promise<{ slug: s
         <p className="mt-10 text-xs font-bold uppercase tracking-[.22em] text-[#13b8e0]">{project.label}</p>
         <h1 className="mt-4 text-[clamp(48px,8vw,112px)] font-extrabold leading-[.95] tracking-[-.06em]">{project.title}</h1>
         <p className="mt-7 max-w-3xl text-xl leading-8 text-white/65">{project.summary}</p>
-        {project.liveUrl && <div className="mt-9"><Button href={project.liveUrl} external variant="light">Open live product</Button></div>}
+        {project.liveUrl && <div className="mt-9"><Button href={project.liveUrl} external variant="light">{project.label.startsWith('Concept') ? 'View concept site' : 'Open live product'}</Button></div>}
       </div>
     </section>
     <main className="mx-auto max-w-7xl px-5 py-20 lg:px-8"><div className="grid items-start gap-16 lg:grid-cols-[.7fr_1.3fr]">

@@ -20,7 +20,7 @@ export function ProductCard({ product, heading: H = 'h2' }: { product: Project; 
       <H className="mt-3 text-3xl font-extrabold tracking-[-.045em] text-[#0b1437]"><Link href={`/work/${product.slug}`} className="after:absolute after:inset-0 after:content-['']">{product.title}</Link></H>
       <p className="mt-3 leading-7 text-[#5b6478]">{product.summary}</p>
       <div className="mt-auto flex flex-wrap gap-2 pt-6">{product.tags.map((tag) => <span key={tag} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0b1437]/10 py-1 pl-2 pr-3 text-xs font-bold text-[#5b6478]">{TECH_LOGO[tag] && <Asset name={TECH_LOGO[tag]} className="h-5 w-5" />}{tag}</span>)}</div>
-      {product.liveUrl && <a href={product.liveUrl} target="_blank" rel="noreferrer" className="relative z-10 mt-6 inline-flex w-fit items-center gap-1 text-sm font-bold text-[#168963] hover:underline">Live product <ArrowUpRight className="h-4 w-4" /></a>}
+      {product.liveUrl && <a href={product.liveUrl} target="_blank" rel="noreferrer" className="relative z-10 mt-6 inline-flex w-fit items-center gap-1 text-sm font-bold text-[#168963] hover:underline">{product.label.startsWith('Concept') ? 'Concept site' : 'Live product'} <ArrowUpRight className="h-4 w-4" /></a>}
     </div>
   </article>
 }

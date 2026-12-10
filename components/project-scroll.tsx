@@ -16,7 +16,7 @@ const host = (p: Project) => (p.liveUrl ? new URL(p.liveUrl).host : `${p.slug}.v
 
 const Tags = ({ project, light = false }: { project: Project; light?: boolean }) => <div className="flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className={`inline-flex items-center gap-1.5 rounded-full border-2 py-1 pl-2 pr-3 text-xs font-bold ${light ? 'border-white/15 text-white/70' : 'border-[#0b1437]/10 bg-white text-[#5b6478]'}`}>{TECH_LOGO[tag] && <Asset name={TECH_LOGO[tag]} className="h-5 w-5" />}{tag}</span>)}</div>
 
-const Live = ({ project }: { project: Project }) => project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-bold text-[#168963] hover:underline">Live product <ArrowUpRight className="h-4 w-4" /></a> : null
+const Live = ({ project }: { project: Project }) => project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-bold text-[#168963] hover:underline">{project.label.startsWith('Concept') ? 'Concept site' : 'Live product'} <ArrowUpRight className="h-4 w-4" /></a> : null
 
 // Screenshot in a browser frame on a tinted panel. Inactive frames sit back and dim; the one in the middle of the viewport comes forward.
 function Frame({ project, index, active }: { project: Project; index: number; active: boolean }) {

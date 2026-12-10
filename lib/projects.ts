@@ -65,7 +65,7 @@ export const projects: Project[] = [
     liveUrl: 'https://veylora-7ik.pages.dev/',
     outcomes: ['Contribution margin per SKU and per marketplace', 'Margin-leak alerts traceable to source orders', 'Idempotent imports from any CSV or Excel export'],
   },
-  // ponytail: placeholder concepts for outbound targeting; swap in real screenshots and a liveUrl once the demos are built.
+  // ponytail: Stayline is a placeholder concept; swap in a real screenshot and liveUrl once the hotel demo is built.
   {
     slug: 'hotel-booking-concept',
     title: 'Stayline',
@@ -79,16 +79,18 @@ export const projects: Project[] = [
     outcomes: ['Direct bookings without OTA commission', 'Live room availability and online payment', 'WhatsApp concierge for guest questions'],
   },
   {
-    slug: 'restaurant-ordering-concept',
-    title: 'Tablefold',
-    label: 'Concept · Restaurant ordering app',
-    summary: 'A concept ordering and reservations app for restaurants and cafés: digital menu, online orders, table booking and a loyalty programme.',
-    problem: 'Many restaurants share their menu as a PDF, take bookings by phone and pay aggregator commission on every delivery order, with no way to bring regular customers back.',
-    solution: 'A mobile-first site and app with a QR menu, direct ordering for pickup and delivery, table reservations and a points-based loyalty programme, managed from one simple dashboard.',
-    tags: ['React', 'Node.js', 'PostgreSQL'],
+    // Unsolicited concept for a real Pune brewpub; the page is noindexed and labelled "not the official site".
+    slug: 'dorf-brewhouse-concept',
+    title: 'Dorf Brewhouse',
+    label: 'Concept · Restaurant & taproom website',
+    summary: 'A concept website for a craft beer taproom and kitchen in Baner, Pune: rich storytelling, a live tap list, menus and direct table booking with WhatsApp confirmation.',
+    problem: 'Restaurants and taprooms often rely on Instagram and aggregator listings, with no site of their own that shows the room, the menu and what is on tap, and every table booking goes through a phone call or a third-party app.',
+    solution: 'A fast, animated single-page site with a walk-through of the space, a tap list the team updates from a simple admin panel, food and cocktail menus, and a 20-second booking flow that confirms by WhatsApp and sends a reminder before the visit.',
+    tags: ['HTML', 'CSS', 'GSAP', 'WhatsApp API'],
     accent: 'orange',
-    image: '/projects/restaurant-demo.svg',
-    outcomes: ['Commission-free direct orders', 'QR menu and table reservations', 'Loyalty programme that brings guests back'],
+    image: '/projects/dorf-brewhouse.png',
+    liveUrl: 'https://www.visqora.app/concepts/dorf-brewhouse.html',
+    outcomes: ['Direct table bookings with WhatsApp confirmation', 'Tap list and menus the team can update', 'A brand story that turns visitors into guests'],
   },
 ]
 
