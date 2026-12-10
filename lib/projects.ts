@@ -49,7 +49,21 @@ export const projects: Project[] = [
     tags: ['React', 'Node.js', 'PostgreSQL', 'Machine learning'],
     accent: 'orange',
     image: '/projects/atomquest.png',
+    liveUrl: 'https://atomstock-one.vercel.app/',
     outcomes: ['Multi-warehouse inventory with an immutable stock ledger', 'Orders, purchasing and Shopify sync in one console', 'AI demand forecasts, reorder suggestions and plain-English answers'],
+  },
+  {
+    slug: 'veylora',
+    title: 'Veylora',
+    label: 'Profit intelligence for D2C brands',
+    summary: 'Profit intelligence for Indian D2C and marketplace brands: the true margin of every SKU after product cost, fees, shipping and returns, with the leaks to fix first.',
+    problem: 'Brands selling across Shopify, Amazon, Flipkart, Myntra and Meesho see revenue grow while profit quietly disappears. Channel fees differ by category, returns pay shipping both ways and earn nothing, and reconciling five exports in spreadsheets takes days each month.',
+    solution: 'Veylora imports channel exports as they are, checks every row and never double-counts, then computes contribution margin per SKU and per channel. Loss-making products, rising fees and high-return SKUs become evidence-backed alerts traceable to the source order, and the platform stays read-only so it never changes a listing.',
+    tags: ['Next.js', 'NestJS', 'PostgreSQL', 'Azure'],
+    accent: 'cyan',
+    image: '/projects/veylora.png',
+    liveUrl: 'https://veylora-7ik.pages.dev/',
+    outcomes: ['Contribution margin per SKU and per marketplace', 'Margin-leak alerts traceable to source orders', 'Idempotent imports from any CSV or Excel export'],
   },
   // ponytail: placeholder concepts for outbound targeting; swap in real screenshots and a liveUrl once the demos are built.
   {
