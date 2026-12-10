@@ -1,4 +1,4 @@
-const fields = ['name', 'email', 'company', 'phone', 'service', 'message'] as const
+const fields = ['name', 'email', 'company', 'phone', 'service', 'message', 'source'] as const
 
 // Spreadsheets run cells starting with = + - @ as formulas; prefix with ' so they stay plain text.
 const cell = (value: unknown, max: number) => {

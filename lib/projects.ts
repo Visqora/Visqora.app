@@ -65,6 +65,31 @@ export const projects: Project[] = [
     liveUrl: 'https://veylora-7ik.pages.dev/',
     outcomes: ['Contribution margin per SKU and per marketplace', 'Margin-leak alerts traceable to source orders', 'Idempotent imports from any CSV or Excel export'],
   },
+  // ponytail: placeholder concepts for outbound targeting; swap in real screenshots and a liveUrl once the demos are built.
+  {
+    slug: 'hotel-booking-concept',
+    title: 'Stayline',
+    label: 'Concept · Hotel booking website',
+    summary: 'A concept direct-booking website for independent hotels and resorts: rooms, live availability, secure payment and a WhatsApp concierge.',
+    problem: 'Independent hotels depend on online travel agencies for most bookings and pay 15–25% commission on each one. Their own websites are often slow on mobile, have no live availability and send guests away to a third-party booking page.',
+    solution: 'A fast, mobile-first website with a built-in booking engine, room galleries, seasonal pricing and payment, plus a WhatsApp assistant that answers common guest questions and confirms reservations.',
+    tags: ['Next.js', 'Node.js', 'PostgreSQL', 'WhatsApp API'],
+    accent: 'cyan',
+    image: '/projects/hotel-demo.svg',
+    outcomes: ['Direct bookings without OTA commission', 'Live room availability and online payment', 'WhatsApp concierge for guest questions'],
+  },
+  {
+    slug: 'restaurant-ordering-concept',
+    title: 'Tablefold',
+    label: 'Concept · Restaurant ordering app',
+    summary: 'A concept ordering and reservations app for restaurants and cafés: digital menu, online orders, table booking and a loyalty programme.',
+    problem: 'Many restaurants share their menu as a PDF, take bookings by phone and pay aggregator commission on every delivery order, with no way to bring regular customers back.',
+    solution: 'A mobile-first site and app with a QR menu, direct ordering for pickup and delivery, table reservations and a points-based loyalty programme, managed from one simple dashboard.',
+    tags: ['React', 'Node.js', 'PostgreSQL'],
+    accent: 'orange',
+    image: '/projects/restaurant-demo.svg',
+    outcomes: ['Commission-free direct orders', 'QR menu and table reservations', 'Loyalty programme that brings guests back'],
+  },
 ]
 
 export function getProject(slug: string) {
