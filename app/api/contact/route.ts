@@ -1,3 +1,5 @@
+import { contactLimits, parsePhone, validateContact } from '@/lib/contact'
+
 const fields = ['name', 'email', 'company', 'phone', 'service', 'message', 'source'] as const
 
 // Spreadsheets run cells starting with = + - @ as formulas; prefix with ' so they stay plain text.
@@ -13,10 +15,16 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null)
   if (!body || typeof body !== 'object') return Response.json({ error: 'Invalid request.' }, { status: 400 })
 
-  const row = Object.fromEntries(fields.map((f) => [f, cell(body[f], f === 'message' ? 5000 : 200)]))
-  if (!row.name || !row.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email)) {
-    return Response.json({ error: 'Name, a valid email and a message are required.' }, { status: 400 })
+  const errors = validateContact(body)
+  if (Object.keys(errors).length) {
+    return Response.json({ error: 'Please fix the highlighted fields.', errors }, { status: 400 })
   }
+
+  const row = Object.fromEntries(fields.map((f) => [f, cell(body[f], f === 'message' ? contactLimits.message : 200)]))
+  // Save phones in one international format, with the country detected from the number.
+  const phone = parsePhone(String(body.phone ?? ''))
+  row.phone = phone ? cell(phone.international, 200) : ''
+  row.phoneCountry = phone?.country ?? ''
 
   const res = await fetch(webhook, {
     method: 'POST',
