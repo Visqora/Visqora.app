@@ -1,14 +1,13 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { GlassRevealVisqora } from '@/components/ui/liquid-glass-logo-reveal'
 
 // Liquid-glass logo reveal over the page on every full page load (client-side navigation keeps the layout
 // mounted, so it doesn't replay between pages). Server-rendered so the page never flashes before it.
 // Timeline: the glass forms and bends the emblem (0–2.4 s), lets go as the wordmark rises (2.3 s+), then fades.
 const REVEAL_MS = 4600
-const WORD = 'VISQORA'
-
 export function Intro() {
   const [phase, setPhase] = useState<'show' | 'leave' | 'gone'>('show')
 
@@ -35,11 +34,7 @@ export function Intro() {
     <div className="relative h-[min(80vw,460px)] w-[min(80vw,460px)] [mask-image:radial-gradient(closest-side,#000_70%,transparent)]">
       <GlassRevealVisqora className="h-full w-full" />
     </div>
-
-    <p aria-hidden className="relative -mt-6 flex font-heading text-4xl font-extrabold tracking-[.22em] sm:text-5xl">
-      {WORD.split('').map((ch, i) => <span key={i} className={`inline-block animate-[intro-rise_.7s_cubic-bezier(.2,.8,.2,1)_both] ${i < 3 ? 'text-[#0b1437]' : 'bg-gradient-to-b from-[#13b8e0] to-[#3b58ec] bg-clip-text text-transparent'}`} style={{ animationDelay: `${2.3 + i * 0.06}s` }}>{ch}</span>)}
-    </p>
-    <p className="relative mt-3 animate-[intro-fade_.8s_ease-out_both] text-xs font-bold uppercase tracking-[.4em] text-[#5b6478] [animation-delay:2.9s]">Vision at the core</p>
+    <Image src="/visqora-wordmark.png" alt="" aria-hidden width={410} height={115} sizes="(max-width: 575px) 80vw, 360px" className="relative -mt-6 h-auto w-[min(80vw,360px)] animate-[intro-rise_.7s_cubic-bezier(.2,.8,.2,1)_both] [animation-delay:2.3s]" />
 
     <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-[#0b1437]/5"><div className="h-full origin-left animate-[intro-progress_linear_both] bg-gradient-to-r from-[#13b8e0] to-[#3b58ec]" style={{ animationDuration: `${REVEAL_MS}ms` }} /></div>
     <p className="absolute bottom-5 right-6 animate-[intro-fade_.6s_ease-out_both] text-[11px] font-semibold uppercase tracking-[.2em] text-[#0b1437]/40 [animation-delay:1s]">Click to skip</p>

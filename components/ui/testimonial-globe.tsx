@@ -184,10 +184,13 @@ function resolveColor(scope: HTMLElement, candidates: string[]): Vec3 | null {
 }
 
 const themeToken = (name: string) => [`var(--${name})`, `var(--color-${name})`];
-
-function mix(a: Vec3, b: Vec3, t: number): Vec3 {
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-}
+const GLOBE_COLORS = {
+  dark: 1,
+  diffuse: 1.4,
+  mapBrightness: 4.5,
+  baseColor: [0.06, 0.3, 0.68] as Vec3,
+  glowColor: [0.08, 0.7, 0.95] as Vec3,
+};
 
 function luminance([r, g, b]: Vec3) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -861,13 +864,9 @@ export function TestimonialGlobe({
         height: s.size,
         phi: s.phi,
         theta: s.theta,
-        dark: 1,
-        diffuse: 1.2,
+        ...GLOBE_COLORS,
         mapSamples: 16000,
-        mapBrightness: 6,
-        baseColor: [0.3, 0.3, 0.3],
         markerColor: [1, 1, 1],
-        glowColor: [0.5, 0.5, 0.5],
         markers: [],
         markerElevation: 0,
       });
@@ -969,8 +968,7 @@ export function TestimonialGlobe({
     };
   }, [hasSize, dpr, glVersion]);
 
-  // Colors follow the theme tokens; dark or light is read from the background
-  // itself, whatever mechanism the site uses to switch.
+  // Keep the globe in the site's blue/cyan palette on both light and dark surfaces.
   React.useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -979,16 +977,7 @@ export function TestimonialGlobe({
     setIsDark(onDark);
     const globe = globeRef.current;
     if (!globe) return;
-    const base = background ?? (onDark ? [0.04, 0.04, 0.04] : [1, 1, 1]);
-    const foreground = resolveColor(root, themeToken("foreground")) ?? (onDark ? [0.98, 0.98, 0.98] : [0.04, 0.04, 0.04]);
-    globe.update({
-      dark: onDark ? 1 : 0,
-      diffuse: onDark ? 1.2 : 0.4,
-      mapBrightness: onDark ? 6 : 1.2,
-      baseColor: mix(base, foreground, onDark ? 0.3 : 0.05),
-      glowColor: mix(base, foreground, onDark ? 0.45 : 0.14),
-      markers: [],
-    });
+    globe.update({ ...GLOBE_COLORS, markers: [] });
     kickRef.current();
   }, [ready, glVersion, themeTick]);
 
