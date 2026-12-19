@@ -9,7 +9,7 @@ import { TextRotate, type TextRotateRef } from '@/components/ui/text-rotate'
 import { Asset } from '@/components/asset'
 import { Button } from '@/components/site'
 import { TECH_LOGO } from '@/lib/tech'
-import { projects, type Project } from '@/lib/projects'
+import { projects, statusLabel, type Project } from '@/lib/projects'
 
 const TINT = { orange: 'from-[#fff7ec] to-[#ffe1c2]', cyan: 'from-[#eefbfc] to-[#dbe7ff]' }
 const host = (p: Project) => (p.liveUrl ? new URL(p.liveUrl).host : `${p.slug}.visqora.app`)
@@ -42,7 +42,7 @@ function Item({ project, index, active, onActive }: { project: Project; index: n
   return <section ref={ref} id={project.slug} className="flex min-h-[80svh] flex-col items-center justify-center px-5 py-10 lg:min-h-svh lg:py-0">
     <Frame project={project} index={index} active={active} />
     <div className="mt-8 w-full max-w-2xl lg:hidden">
-      <p className="text-xs font-bold uppercase tracking-[.22em] text-[#3b58ec]">{project.label}</p>
+      <p className="text-xs font-bold uppercase tracking-[.22em] text-[#3b58ec]">{statusLabel[project.status]} · {project.label.replace(/^Concept\s*·\s*/i, '')}</p>
       <h2 className="mt-3 text-3xl font-extrabold tracking-[-.045em] text-[#0b1437]">{project.title}</h2>
       <p className="mt-3 leading-7 text-[#5b6478]">{project.summary}</p>
       <div className="mt-5"><Tags project={project} /></div>
@@ -74,7 +74,7 @@ export function ProjectScroll() {
           <p className="font-mono text-xs font-bold text-[#13b8e0]">0{active + 1} / 0{projects.length}</p>
           <div className="flex flex-1 gap-1.5" role="tablist" aria-label="Products">{projects.map((p, i) => <button key={p.slug} role="tab" aria-selected={active === i} aria-label={p.title} onClick={() => document.getElementById(p.slug)?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= active ? 'bg-[#13b8e0]' : 'bg-[#0b1437]/10 hover:bg-[#0b1437]/25'}`} />)}</div>
         </div>
-        <AnimatePresence mode="wait"><motion.p key={current.slug} {...swap} className="mt-10 text-xs font-bold uppercase tracking-[.22em] text-[#3b58ec]">{current.label}</motion.p></AnimatePresence>
+        <AnimatePresence mode="wait"><motion.p key={current.slug} {...swap} className="mt-10 text-xs font-bold uppercase tracking-[.22em] text-[#3b58ec]">{statusLabel[current.status]} · {current.label.replace(/^Concept\s*·\s*/i, '')}</motion.p></AnimatePresence>
         <TextRotate ref={rotate} texts={projects.map((p) => p.title)} mainClassName="mt-4 text-6xl font-extrabold leading-[.95] tracking-[-.055em] xl:text-7xl" splitLevelClassName="overflow-hidden pb-2" staggerFrom="first" staggerDuration={0.015} animatePresenceMode="wait" loop={false} auto={false} initial={{ opacity: 0, y: '100%' }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: '-100%' }} transition={{ type: 'spring', duration: .3, bounce: 0 }} />
         <AnimatePresence mode="wait">
           <motion.div key={current.slug} {...swapCopy} className="mt-7">

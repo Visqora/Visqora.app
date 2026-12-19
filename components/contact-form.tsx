@@ -2,9 +2,10 @@
 
 import { Button } from '@/components/site'
 import { contactLimits, parsePhone, validateContact, type ContactErrors, type ContactField } from '@/lib/contact'
+import { siteContact } from '@/lib/site'
 import { useState } from 'react'
 
-const emailAddress = 'visqora@gmail.com'
+const emailAddress = siteContact.email
 
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -73,16 +74,37 @@ export function ContactForm() {
       <label className="mt-5 block text-sm font-semibold">What can we help with?
         <select name="service" className={fieldClass}>
           <option>Not sure yet</option>
-          <option>Web & mobile apps</option>
+          <option>Product demo (Black Box / Provenyx / AtomQuest / Veylora)</option>
+          <option>Web &amp; mobile apps</option>
           <option>AI solutions</option>
-          <option>Data & analytics</option>
+          <option>Data &amp; analytics</option>
           <option>Workflow automation</option>
-          <option>Backend, APIs & cloud</option>
+          <option>Backend, APIs &amp; cloud</option>
         </select>
       </label>
-      <label className="mt-5 block text-sm font-semibold">Tell us a little more*<textarea name="message" required rows={5} maxLength={contactLimits.message} className={`${fieldClass} resize-none`} placeholder="What are you trying to improve?" {...invalid('message')} />{fieldError('message')}</label>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <label className="text-sm font-semibold">Approximate budget
+          <select name="budget" className={fieldClass} defaultValue="">
+            <option value="">Prefer to discuss</option>
+            <option>Under ₹1L / $1.5k</option>
+            <option>₹1L – ₹3L / $1.5k – $4k</option>
+            <option>₹3L – ₹8L / $4k – $10k</option>
+            <option>₹8L+ / $10k+</option>
+          </select>
+        </label>
+        <label className="text-sm font-semibold">Expected timeline
+          <select name="timeline" className={fieldClass} defaultValue="">
+            <option value="">Flexible</option>
+            <option>ASAP (within 2 weeks)</option>
+            <option>1 – 2 months</option>
+            <option>3+ months</option>
+            <option>Just exploring</option>
+          </select>
+        </label>
+      </div>
+      <label className="mt-5 block text-sm font-semibold">Tell us a little more*<textarea name="message" required rows={5} maxLength={contactLimits.message} className={`${fieldClass} resize-none`} placeholder="What are you trying to build, fix or automate?" {...invalid('message')} />{fieldError('message')}</label>
       <Button type="submit" className="mt-7 w-full">{status === 'sending' ? 'Sending…' : 'Send enquiry'}</Button>
-      {status === 'sent' && <p role="status" className="mt-3 text-sm font-semibold text-[#168963]">Thanks! We&apos;ve received your enquiry and will get back to you soon.</p>}
+      {status === 'sent' && <p role="status" className="mt-4 rounded-xl border-2 border-[#168963]/25 bg-[#168963]/5 p-4 text-sm font-semibold leading-6 text-[#168963]">Enquiry received. What happens next: we review your note and reply within 24 hours → suggest a short discovery call → share a practical scope and estimate.</p>}
       {status === 'error' && <p role="alert" className="mt-3 text-sm font-semibold text-[#c0392b]">{error} You can also email us at <a className="underline" href={`mailto:${emailAddress}`}>{emailAddress}</a>.</p>}
     </form>
   )

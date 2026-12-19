@@ -64,7 +64,9 @@ export function Motion({ children }: { children: React.ReactNode }) {
         const tl = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: () => `+=${distance() + innerHeight * .5}`, pin: true, scrub: .6, invalidateOnRefresh: true, refreshPriority: 1 } }) // refresh first so triggers below account for the pin spacer
         tl.to(track, { x: () => -distance(), ease: 'none', duration: 1 }, 0)
         if (bar) tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 1 }, 0)
-        for (const [i, card] of [...track.children].entries()) tl.fromTo(card, { opacity: .25 }, { opacity: 1, duration: .15 }, i * .25)
+        const n = track.children.length
+        const step = n > 1 ? 0.85 / (n - 1) : 0
+        for (const [i, card] of [...track.children].entries()) tl.fromTo(card, { opacity: .25 }, { opacity: 1, duration: .15 }, i * step)
       }
     })
 

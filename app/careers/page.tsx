@@ -2,6 +2,7 @@ import { SiteShell, CTA, Button } from '@/components/site'
 import { PageHero } from '@/app/pages'
 import { Asset } from '@/components/asset'
 import { createPageMetadata } from '@/lib/metadata'
+import { siteContact } from '@/lib/site'
 
 export const metadata = createPageMetadata({ title: 'Careers', description: 'Learn about career opportunities and working with the Visqora Technologies team.', path: '/careers' })
 
@@ -12,7 +13,7 @@ export default function Careers() {
       <Asset name="team" className="mb-5 block h-20 w-20" /><span className="inline-flex items-center gap-2 rounded-full bg-[#fff] px-3 py-1 text-xs font-bold text-[#5b6478]"><span className="h-2 w-2 rounded-full bg-[#f3b73f]" /> Not hiring right now</span>
       <h2 className="mt-5 text-3xl font-extrabold tracking-[-.045em]">No open roles <span className="font-accent text-[#3b58ec]">right now</span></h2>
       <p className="mt-4 leading-8 text-[#5b6478]">We are not actively hiring, but thoughtful people are welcome to introduce themselves.</p>
-      <Button href="mailto:visqora@gmail.com" className="mt-7">Say hello</Button>
+      <Button href={`mailto:${siteContact.email}`} className="mt-7">Say hello</Button>
     </div></main>
     <CTA title="Follow the journey" text="See what we’re building and how we think on LinkedIn." />
   </SiteShell>

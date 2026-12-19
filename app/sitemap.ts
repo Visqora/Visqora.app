@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === '' ? 1 : 0.7,
   }))
   const services: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({ url: `${siteUrl}/services/${slug}`, changeFrequency: 'monthly', priority: 0.8 }))
-  const work: MetadataRoute.Sitemap = projects.map(({ slug }) => ({ url: `${siteUrl}/work/${slug}`, changeFrequency: 'monthly', priority: 0.8 }))
+  const work: MetadataRoute.Sitemap = projects.filter(({ noindex }) => !noindex).map(({ slug }) => ({ url: `${siteUrl}/work/${slug}`, changeFrequency: 'monthly', priority: 0.8 }))
 
   return [...staticRoutes, ...services, ...work]
 }

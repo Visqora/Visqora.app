@@ -2,7 +2,7 @@
 
 import { parsePhoneNumberFromString } from 'libphonenumber-js/max'
 
-export const contactLimits = { name: 100, email: 200, company: 200, phone: 25, message: 5000 } as const
+export const contactLimits = { name: 100, email: 200, company: 200, phone: 25, budget: 80, timeline: 80, message: 5000 } as const
 
 // Numbers typed without a country code (no + or 00) are read as Indian numbers.
 export const defaultPhoneCountry = 'IN'

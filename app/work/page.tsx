@@ -7,10 +7,10 @@ export const metadata = createPageMetadata({ title: 'Work', description: 'Explor
 
 export default function Work() {
   return <SiteShell>
-    <PageHero eyebrow="Visqora Technologies products" asset="rocket" title="Ideas we built *all the way through.*" text="Products from Visqora Technologies, with clear explanations of what each one solves, how it was built and what it enables.">
+    <PageHero eyebrow="Products &amp; concepts" asset="rocket" title="Ideas we built *all the way through.*" text="Our own live AI and software products, plus clearly labelled concepts, with transparent breakdowns of what each one solves, how it was built and what it enables.">
       <Button href="/contact">Build yours with us</Button>
     </PageHero>
     <main className="border-y-2 border-[#0b1437]"><ProjectScroll /></main>
-    <CTA title={'Have a product\nin mind?'} text="Bring us the problem. We will map it, design it and ship it — the same way we built the products above." />
+    <CTA title={'Have a product\nin mind?'} text="Bring us the problem. We will map it, design it and ship it the same way we built the products above." />
   </SiteShell>
 }
