@@ -16,7 +16,7 @@ function Mark({ light = false }: { light?: boolean }) { return <span className={
 
 export function Logo({ light = false, priority = false }: { light?: boolean; priority?: boolean }) { return <Link href="/" aria-label="Visqora Technologies home" className="flex items-center gap-2.5"><Image src={light ? '/visqora-dark.png' : '/visqora-logo.png'} alt="Visqora Technologies | Vision at the core" width={light ? 2170 : 620} height={light ? 725 : 180} sizes="170px" className="h-10 w-[150px] object-contain object-left sm:w-[170px]" priority={priority} /></Link> }
 
-const NAV = [['Home', '/'], ['Services', '/services'], ['Work', '/work'], ['About', '/about'], ['Contact', '/contact']] as const
+const NAV = [['Home', '/'], ['Services', '/services'], ['Work', '/work'], ['About', '/about'], ['Careers', '/careers'], ['Contact', '/contact']] as const
 
 // One button language for the whole site: thick navy outline + hard offset shadow that "presses" on hover/click.
 const BUTTON = {
