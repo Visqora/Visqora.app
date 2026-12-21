@@ -28,7 +28,7 @@
   --color-chart-3: #168963;
   --color-chart-4: #f3b73f;
   --color-chart-5: var(--navy-deep);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-involve);
   --font-heading: var(--font-montserrat);
 }
 
@@ -36,7 +36,7 @@
 @layer base {
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #fff; color: var(--navy); font-family: var(--font-inter), Arial, sans-serif; }
+  body { margin: 0; background: #fff; color: var(--navy); font-family: var(--font-involve), Arial, sans-serif; }
   h1,h2,h3,h4 { font-family: var(--font-montserrat), Arial, sans-serif; letter-spacing: -0.035em; }
   a { color: inherit; text-decoration: none; }
   button, a { -webkit-tap-highlight-color: transparent; }

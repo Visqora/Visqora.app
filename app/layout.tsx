@@ -1,12 +1,19 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-import { Inter, Instrument_Serif, Montserrat } from 'next/font/google'
+import localFont from 'next/font/local'
+import { Instrument_Serif, Montserrat } from 'next/font/google'
 import { Cursor } from '@/components/motion'
 import { Intro } from '@/components/intro'
 import { siteUrl } from '@/lib/metadata'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const involve = localFont({
+  src: '../public/Involve-VF.ttf',
+  variable: '--font-involve',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+})
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat' })
 
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-serif' })
@@ -40,5 +47,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#0b1437', colorScheme: 'light', width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${inter.variable} ${montserrat.variable} ${serif.variable}`}><Intro />{children}<Cursor />{process.env.VERCEL === '1' && <Analytics />}</body></html>
+  return <html lang="en"><body className={`${involve.variable} ${montserrat.variable} ${serif.variable}`}><Intro />{children}<Cursor />{process.env.VERCEL === '1' && <Analytics />}</body></html>
 }
