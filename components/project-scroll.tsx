@@ -62,7 +62,7 @@ export function ProjectScroll() {
   const onActive = useCallback((i: number) => { setActive(i); rotate.current?.jumpTo(i) }, [])
   const current = projects[active]
 
-  return <div className="grid bg-white text-[#0b1437] lg:grid-cols-2">
+  return <div className="grid grid-cols-1 bg-white text-[#0b1437] lg:grid-cols-2">
     <div className="relative lg:border-r-2 lg:border-[#0b1437]">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#f6fbfd] [background-image:linear-gradient(rgba(11,20,55,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(11,20,55,.05)_1px,transparent_1px)] [background-size:56px_56px]" />
       <div className="relative">{projects.map((project, i) => <Item key={project.slug} project={project} index={i} active={active === i} onActive={onActive} />)}</div>

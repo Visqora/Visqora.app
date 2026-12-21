@@ -1,3 +1,4 @@
+import { PageSchema } from '@/components/page-schema'
 import { notFound } from 'next/navigation'
 import { SiteShell, CTA, Button } from '@/components/site'
 import { PageHero } from '@/app/pages'
@@ -25,6 +26,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@id': `${siteUrl}/services/${slug}#service`,
         '@type': 'Service',
         name: service.title,
         serviceType: service.title,
@@ -41,6 +43,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
     ],
   }
   return <SiteShell>
+    <PageSchema path={`/services/${slug}`} name={service.seoTitle} entity="service" />
     <JsonLd data={jsonLd} />
     <PageHero eyebrow={service.title} asset={service.asset} title={service.promise} text={service.description}><Button href="/contact">Discuss your project</Button><Button href="/services" variant="secondary">All services</Button></PageHero>
     <main className="mx-auto max-w-7xl px-5 py-20 lg:px-8"><div className="grid items-start gap-16 lg:grid-cols-[.8fr_1.2fr]">

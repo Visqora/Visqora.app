@@ -1,0 +1,22 @@
+# Visqora Technologies
+
+> Visqora Technologies is an AI product studio and software engineering company based in Mumbai, India. Its founders are Aaditya Jaiswar and Omkar Bandikatte.
+
+- [Official website](https://www.visqora.app/)
+- [Company and founders](https://www.visqora.app/about)
+- [Project enquiries](https://www.visqora.app/contact) or visqora@gmail.com
+
+## Services
+
+- [Web and mobile applications](https://www.visqora.app/services/web-mobile-apps)
+- [AI development and custom agents](https://www.visqora.app/services/ai-solutions)
+- [Data analytics and business intelligence](https://www.visqora.app/services/data-analytics)
+- [Workflow automation](https://www.visqora.app/services/automation)
+- [Backend development, APIs and cloud](https://www.visqora.app/services/backend-cloud)
+
+## Products
+
+- [Black Box](https://www.visqora.app/work/black-box) diagnoses AI agent failures.
+- [Provenyx](https://www.visqora.app/work/provenyx) explains npm dependency risks.
+- [AtomQuest](https://www.visqora.app/work/atomquest) manages inventory, orders and purchasing for e-commerce brands.
+- [Veylora](https://www.visqora.app/work/veylora) analyzes profit by SKU for Indian D2C and marketplace brands.

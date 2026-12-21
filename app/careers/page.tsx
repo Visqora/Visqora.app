@@ -1,12 +1,13 @@
+import { PageSchema } from '@/components/page-schema'
 import { SiteShell, CTA, Button } from '@/components/site'
 import { PageHero } from '@/app/pages'
 import { Asset } from '@/components/asset'
 import { createPageMetadata } from '@/lib/metadata'
 
-export const metadata = createPageMetadata({ title: 'Careers', description: 'Join Visqora as a remote, part-time Business Development Intern for a three-month, commission-based internship.', path: '/careers' })
+export const metadata = createPageMetadata({ title: 'Careers in Business Development', description: 'Join Visqora as a remote, part-time Business Development Intern for a three-month, commission-based internship.', path: '/careers' })
 
 export default function Careers() {
-  return <SiteShell>
+  return <SiteShell><PageSchema path="/careers" name="Careers in Business Development" type="WebPage" />
     <PageHero eyebrow="We’re hiring" asset="developer" title="Grow with Visqora as a *Business Development Intern.*" text="Join our growing team and get hands-on startup experience across sales, marketing, networking and business development.">
       <Button href="https://forms.gle/GAA9BBXbjJXu8qiM9" external>Apply for the internship</Button>
       <Button href="mailto:career@visqora.app" variant="secondary">Ask us a question</Button>

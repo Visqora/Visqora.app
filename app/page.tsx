@@ -1,3 +1,6 @@
+import { Archivo } from 'next/font/google'
+import { FAQ, definition } from '@/components/faq'
+import { PageSchema } from '@/components/page-schema'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Asset, type AssetName } from '@/components/asset'
@@ -12,6 +15,8 @@ import { featureGroups, services, solutions } from '@/lib/services'
 import { siteContact } from '@/lib/site'
 import { TECH_LOGO } from '@/lib/tech'
 import { createPageMetadata, siteUrl } from '@/lib/metadata'
+
+const display = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display' })
 
 export const metadata = {
   ...createPageMetadata({
@@ -37,9 +42,12 @@ const identityJsonLd = {
         width: 474,
         height: 527,
       },
-      description: 'Visqora Technologies is an AI product studio and software engineering company building its own product ecosystem alongside custom AI solutions, automation and business software.',
+      description: definition,
       email: siteContact.email,
-      slogan: 'Vision at the core.',
+      slogan: 'Vision at the Core.',
+      founder: ['Aaditya Jaiswar', 'Omkar Bandikatte'].map(name => ({
+        '@type': 'Person', name, '@id': siteUrl + '/about#' + name.toLowerCase().replace(' ', '-'),
+      })),
       address: { '@type': 'PostalAddress', addressLocality: siteContact.city, addressCountry: siteContact.country },
       sameAs: [siteContact.linkedinUrl, siteContact.githubUrl],
     },
@@ -102,7 +110,7 @@ function Marquee({ items, className, iconClass, speed }: { items: [string, Asset
 }
 
 export default function Home() {
-  return <><JsonLd data={identityJsonLd} /><SiteShell><main>
+  return <><JsonLd data={identityJsonLd} /><PageSchema path="/" name="Visqora Technologies" /><SiteShell><main className={display.variable}>
     <Hero />
     <Marquee speed={26} items={capabilities} iconClass="h-11 w-11 sm:h-14 sm:w-14" className="border-y-2 border-[#0b1437] bg-[#13b8e0] py-4 font-heading text-2xl font-extrabold uppercase tracking-[-.03em] text-[#0b1437] sm:text-4xl" />
 
@@ -177,6 +185,8 @@ export default function Home() {
 
     <TechStack />
     <Reviews />
+    <FAQ />
+    <div className="mx-auto max-w-4xl px-5 pb-16"><Link className="text-[#3b58ec] underline" href="/blog">Read our engineering guides</Link></div>
     <CTA title={'Let’s build something\nmeaningful.'} text="Tell us what you are building, fixing or automating. We reply within 24 hours with a practical next step. The first consultation is free." />
   </main></SiteShell></>
 }

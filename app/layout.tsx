@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-import { Archivo, Inter, Instrument_Serif, Montserrat } from 'next/font/google'
+import { Inter, Instrument_Serif, Montserrat } from 'next/font/google'
 import { Cursor } from '@/components/motion'
 import { Intro } from '@/components/intro'
 import { siteUrl } from '@/lib/metadata'
@@ -8,8 +8,7 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat' })
-// Home hero display face: Archivo's width axis gives the extra-wide black cut.
-const display = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-display' })
+
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-serif' })
 
 export const metadata: Metadata = {
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
   title: { default: 'Visqora Technologies | Vision at the core', template: '%s | Visqora Technologies' },
   description: 'Vision at the core. Visqora Technologies builds AI-powered solutions, custom software, web and mobile applications, and intelligent business automation systems.',
   applicationName: 'Visqora Technologies',
-  alternates: { canonical: '/' },
+
   icons: { icon: '/icon-dark-32x32.png', shortcut: '/icon-dark-32x32.png', apple: '/apple-icon.png' },
   openGraph: {
     title: 'Visqora Technologies | Vision at the core',
@@ -34,12 +33,12 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+
   },
 }
 
 export const viewport: Viewport = { themeColor: '#0b1437', colorScheme: 'light', width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${inter.variable} ${montserrat.variable} ${serif.variable} ${display.variable}`}><Intro />{children}<Cursor />{process.env.VERCEL === '1' && <Analytics />}</body></html>
+  return <html lang="en"><body className={`${inter.variable} ${montserrat.variable} ${serif.variable}`}><Intro />{children}<Cursor />{process.env.VERCEL === '1' && <Analytics />}</body></html>
 }

@@ -21,7 +21,7 @@ export function PageHero({ eyebrow, title, text, asset, children }: { eyebrow: s
       : <div aria-hidden className="animate-float pointer-events-none absolute right-[9%] top-[38%] hidden h-36 w-36 lg:block"><div className="orb-shell"><i className="orb-spark" /><i className="orb-spark orb-spark-b" /><div className="orb-core" /></div></div>}
     <div className="page-in relative mx-auto max-w-7xl lg:px-8">
       <p className="inline-flex items-center gap-2 rounded-full border-2 border-[#0b1437] bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[.18em] text-[#0b1437] shadow-[3px_3px_0_#0b1437]"><span className="h-2 w-2 rounded-full bg-[#13b8e0]" />{eyebrow}</p>
-      <h1 className="mt-8 max-w-4xl text-[clamp(40px,6.6vw,92px)] font-extrabold leading-[.98] tracking-[-.055em] text-[#0b1437]">{accent(title)}</h1>
+      <h1 className="mt-8 max-w-4xl text-[clamp(40px,6.6vw,92px)] font-extrabold leading-[.98] tracking-[-.055em] text-[#0b1437]"><span className="sr-only">{eyebrow}: </span>{accent(title)}</h1>
       <p className="mt-7 max-w-2xl text-lg leading-8 text-[#5b6478]">{text}</p>
       {children && <div className="mt-9 flex flex-wrap gap-4">{children}</div>}
     </div>
@@ -29,7 +29,7 @@ export function PageHero({ eyebrow, title, text, asset, children }: { eyebrow: s
 }
 
 export function ServicesPage() {
-  return <SiteShell>
+  return <SiteShell><main>
     <PageHero eyebrow="What we do" title="Technology that works the way *your business does.*" text="Practical software, AI and automation for teams ready to move from a recurring problem to a reliable solution."><Button href="/contact">Book a free consultation</Button></PageHero>
     <section data-stagger className="mx-auto max-w-7xl space-y-6 px-5 py-20 lg:px-8">{services.map((s, i) => {
       return <Link href={`/services/${s.slug}`} key={s.slug} className="card group grid items-center gap-8 rounded-[2rem] p-6 md:grid-cols-[.8fr_1fr] md:p-10">
@@ -59,7 +59,7 @@ export function ServicesPage() {
       <div data-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{industries.map(([name, icon, text]) => <div key={name} className="card rounded-3xl p-6"><span className="grid h-14 w-14 place-items-center rounded-xl border-2 border-[#0b1437] bg-[#edf9fc]"><Asset name={icon} className="h-10 w-10" /></span><h3 className="mt-5 text-xl font-extrabold tracking-[-.03em] text-[#0b1437]">{name}</h3><p className="mt-2 text-sm leading-6 text-[#5b6478]">{text}</p></div>)}</div>
     </section>
     <CTA />
-  </SiteShell>
+  </main></SiteShell>
 }
 
 // ponytail: placeholder messages, swap in the founders' own words.
@@ -67,7 +67,7 @@ const FOUNDERS = [['Aaditya Jaiswar', '/founders/aaditya.png', 'Build the thing 
 const VALUES: [string, string, AssetName][] = [['Clarity', 'Say what matters, simply.', 'diamond'], ['Ownership', 'Stay accountable for the whole outcome.', 'shield-check'], ['Craft', 'Sweat the details people feel.', 'screwdriver'], ['Speed', 'Learn quickly, ship thoughtfully.', 'lightning']]
 
 export function AboutPage() {
-  return <SiteShell>
+  return <SiteShell><main>
     <PageHero eyebrow="About Visqora Technologies" title="Vision at the *core.*" text="Visqora Technologies is a Mumbai-based AI and software development company building intelligent solutions, custom applications and business automation for organizations in India and beyond." />
     <section className="mx-auto grid max-w-7xl items-start gap-16 px-5 py-24 lg:grid-cols-2 lg:px-8">
       <div className="lg:sticky lg:top-28"><SectionHeading eyebrow="Why we exist" title="Good technology should make work *feel lighter.*" text="Businesses deserve a partner who understands the workflow before reaching for a tool. We stay close to the people doing the work, own the outcome end to end and make every decision easy to understand." />
@@ -94,14 +94,14 @@ export function AboutPage() {
       })}</div>
     </div></section>
     <CTA title={'Work with us'} text="Bring us the problem you’ve been putting off." />
-  </SiteShell>
+  </main></SiteShell>
 }
 
 export function ContactPage() {
   const channel = 'card group flex items-center gap-4 rounded-2xl p-5'
   const icon = 'grid h-14 w-14 shrink-0 place-items-center rounded-xl border-2 border-[#0b1437] bg-[#edf9fc] transition duration-300 group-hover:-rotate-6 group-hover:bg-[#13b8e0]'
   const arrow = 'ml-auto h-5 w-5 text-[#0b1437]/40 transition duration-300 group-hover:rotate-45 group-hover:text-[#0b1437]'
-  return <SiteShell>
+  return <SiteShell><main>
     <PageHero eyebrow="Start a conversation" asset="cursor" title="Let’s talk about *your problem.*" text="Tell us what’s getting in the way. We reply within 24 hours." />
     <section className="mx-auto grid max-w-7xl items-start gap-12 px-5 py-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
       <ContactForm />
@@ -119,5 +119,5 @@ export function ContactPage() {
         </div>
       </div>
     </section>
-  </SiteShell>
+  </main></SiteShell>
 }

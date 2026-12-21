@@ -1,3 +1,4 @@
+import { PageSchema } from '@/components/page-schema'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const project = getProject(slug)
   if (!project) return {}
   return {
-    ...createPageMetadata({ title: project.title, description: project.summary, path: `/work/${slug}` }),
+    ...createPageMetadata({ title: project.title + ' | ' + project.label, description: project.summary, path: `/work/${slug}` }),
     ...(project.noindex ? { robots: { index: false, follow: false } } : {}),
   }
 }
@@ -32,12 +33,13 @@ export default async function WorkDetail({ params }: { params: Promise<{ slug: s
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'CreativeWork',
+        '@id': `${siteUrl}/work/${slug}#project`,
+        '@type': project.kind === 'product' ? 'SoftwareApplication' : 'CreativeWork',
         name: project.title,
         description: project.summary,
         url: `${siteUrl}/work/${slug}`,
         ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
-        creator: { '@type': 'Organization', name: 'Visqora Technologies', url: siteUrl },
+        creator: { '@id': siteUrl + '/#organization', '@type': 'Organization', name: 'Visqora Technologies', url: siteUrl },
       },
       breadcrumbsJsonLd([
         { name: 'Home', url: siteUrl },
@@ -48,6 +50,7 @@ export default async function WorkDetail({ params }: { params: Promise<{ slug: s
   }
 
   return <SiteShell>
+    <PageSchema path={`/work/${slug}`} name={project.title} entity="project" />
     <JsonLd data={jsonLd} />
     <section className="relative -mt-[76px] overflow-hidden bg-[#0b1437] px-5 pb-20 pt-[calc(76px+4rem)] text-white sm:pb-28 sm:pt-[calc(76px+6rem)]">
       <div aria-hidden className="hero-grain pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" />
